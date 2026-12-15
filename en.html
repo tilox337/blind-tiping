@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online touch typing practice | KeyFall</title>
+    <meta name="description" content="Learn touch typing for free with falling letters, color-coded finger guides and eight keyboard layouts. Practice at your own pace or try a timed round.">
+    <link rel="canonical" href="https://tilox337.github.io/blind-tiping/en.html">
+    <link rel="alternate" hreflang="ru" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="alternate" hreflang="en" href="https://tilox337.github.io/blind-tiping/en.html">
+    <link rel="alternate" hreflang="es" href="https://tilox337.github.io/blind-tiping/es.html">
+    <link rel="alternate" hreflang="de" href="https://tilox337.github.io/blind-tiping/de.html">
+    <link rel="alternate" hreflang="fr" href="https://tilox337.github.io/blind-tiping/fr.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://tilox337.github.io/blind-tiping/pt.html">
+    <link rel="alternate" hreflang="pl" href="https://tilox337.github.io/blind-tiping/pl.html">
+    <link rel="alternate" hreflang="x-default" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:title" content="Online touch typing practice | KeyFall">
+    <meta property="og:description" content="Learn touch typing for free with falling letters, color-coded finger guides and eight keyboard layouts. Practice at your own pace or try a timed round.">
+    <meta property="og:url" content="https://tilox337.github.io/blind-tiping/en.html">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 13 11" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M2 0h2v2H2zm7 0h2v2H9zM4 2h5v1h2v2h2v4h-2V7h-1v2H3V7H2v2H0V5h2V3h2zm-1 3v1h2V5zm5 0v1h2V5zM2 9h2v2H2zm7 0h2v2H9z"
+            /></svg
+          >Key<span>Fall</span>
+        </div>
+        <div class="tag">Touch typing trainer</div>
+        <div class="tools"><select id="locale"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português (BR)</option><option value="pl">Polski</option></select>
+          <button id="finish" hidden title="Finish">Finish</button>
+          <button id="sound" title="Mute sound"></button
+          ><button id="reset" title="Restart" data-icon="reset"></button>
+        </div>
+      </header>
+      <div class="top">
+        <section class="game">
+          <div class="stats">
+            <div>
+              <i data-icon="star"></i>
+              <div>Score<b id="score">0</b></div>
+            </div>
+            <div>
+              <i data-icon="target"></i>
+              <div>Accuracy<b id="accuracy">100%</b></div>
+            </div>
+            <div>
+              <i data-icon="miss"></i>
+              <div>Missed<b id="misses">0</b></div>
+            </div>
+            <div>
+              <i data-icon="speed"></i>
+              <div>Speed<b id="speed">1.00×</b></div>
+            </div>
+            <div id="clock" hidden><div>Time left<b id="remaining"></b></div></div>
+          </div>
+          <div id="sky">
+            <canvas></canvas>
+            <div id="field"></div>
+            <div id="line"></div>
+            <div id="pause" class="ready">Press Space to start</div>
+            <div id="results" hidden>
+              <strong>Practice complete</strong>
+              <div id="summary"></div>
+              <div id="totalTime"></div>
+              <div class="banner">Банер 2</div>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <h2><i data-icon="sliders"></i>Settings</h2>
+          <label class="row"
+            ><i data-icon="moon"></i>Dark mode<input
+              id="dark"
+              type="checkbox"
+              checked
+          /></label>
+          <div class="layout">
+            <label for="lang">Keyboard layout</label>
+            <div>
+              <i data-icon="keyboard"></i
+              ><select id="lang">
+                <option value="ru">Russian</option>
+                <option value="en">English</option><option value="es">es</option><option value="lat">lat</option><option value="de">de</option><option value="fr">fr</option><option value="br">br</option><option value="pl">Polski</option></select
+              ><i data-icon="down"></i>
+            </div>
+          </div>
+          <label class="row"
+            ><em>?!</em>Punctuation<input type="checkbox" id="punct"
+          /></label>
+          <label class="row"
+            ><em>123</em>Numbers<input type="checkbox" id="digits"
+          /></label>
+          <label class="row"
+            ><em>Aa</em>Uppercase letters<input type="checkbox" id="caps"
+          /></label>
+          <label class="row duration">Duration
+            <select id="duration">
+              <option value="0">Unlimited</option>
+              <option value="30">30 sec</option>
+              <option value="60">1 min</option>
+              <option value="120">2 min</option>
+              <option value="180">3 min</option>
+              <option value="300">5 min</option>
+              <option value="600">10 min</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button id="start"></button
+            ><small>or press <kbd>Space</kbd></small>
+          </div>
+        </aside>
+      </div>
+      <section class="guide">
+        <div id="left"></div>
+        <div id="keyboard"></div>
+        <div id="right"></div>
+      </section>
+      <div class="banner">Банер 1</div>
+    </main>
+    <footer><details><summary><h1>Online touch typing practice</h1></summary><p>Choose a layout and press Space. Type each character before it reaches the line. If two characters match, the lower one disappears first. Match each key’s color to the finger guide.</p><p>Start with letters, then add numbers and punctuation. Choose the same time limit for several rounds to compare your accuracy.</p></details><nav><a href="index.html" lang="ru">Русский</a> <a href="en.html" lang="en">English</a> <a href="es.html" lang="es">Español</a> <a href="de.html" lang="de">Deutsch</a> <a href="fr.html" lang="fr">Français</a> <a href="pt.html" lang="pt-BR">Português (BR)</a> <a href="pl.html" lang="pl">Polski</a></nav></footer>
+    <script src="sky.js"></script>
+    <script src="languages.js"></script><script src="game.js"></script>
+  </body>
+</html>

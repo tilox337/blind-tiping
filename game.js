@@ -1,4 +1,4 @@
-﻿const $=id=>document.getElementById(id)
+const $=id=>document.getElementById(id)
 const paths={
 star:'M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z',
 target:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1',
@@ -15,12 +15,15 @@ const icon=n=>`<svg width="21" height="21" viewBox="0 0 24 24" fill="${['play','
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon))
 const settings=['locale','duration','lang','punct','digits','caps','dark']
 let muted=false,pending='',combos={}
-const browserLang=navigator.language.split('-')[0]
+const localHome=location.protocol==='file:'&&location.pathname.endsWith('/index.html')
+const pageLocale=document.documentElement.lang.split('-')[0]
+const browserLang=localHome?navigator.language.split('-')[0]:pageLocale
 if(phrases[browserLang])$('locale').value=browserLang
 $('lang').value=({pt:'br',es:navigator.language==='es-ES'?'es':'lat'})[browserLang]||$('locale').value
 try{
  const prefs=JSON.parse(localStorage.keyFall||'{}')
  for(const id of settings)if(id in prefs)$(id)[$(id).tagName==='SELECT'?'value':'checked']=prefs[id]
+ if(!localHome)$('locale').value=pageLocale
  muted=!!prefs.muted
 }catch{}
 function save(){

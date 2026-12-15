@@ -21,7 +21,19 @@ function translate(){
  const locale=$('locale').value
  words=phrases[locale].split('|')
  document.documentElement.lang=locale==='pt'?'pt-BR':locale
- document.title='KeyFall — '+words[0]
+ const [title,description,...help]=pageCopy[locale]
+ document.title=title+' | KeyFall'
+ document.querySelector('h1').textContent=title
+ document.querySelectorAll('footer p').forEach((p,i)=>p.textContent=help[i])
+ document.querySelectorAll('footer a').forEach(a=>a.toggleAttribute('aria-current',a.lang===document.documentElement.lang))
+ const canonical=document.querySelector('link[hreflang="'+document.documentElement.lang+'"]').href
+ document.querySelector('link[rel=canonical]').href=canonical
+ document.querySelector('meta[name=description]').content=description
+ for(const [key,value] of Object.entries({title:document.title,description,url:canonical}))document.querySelector('meta[property="og:'+key+'"]').content=value
+ if(location.protocol!=='file:'){
+ const next=new URL(locale==='ru'?'./':locale+'.html',location.href)
+ if(next.pathname!==location.pathname)history.replaceState(null,'',next.pathname+location.search+location.hash)
+ }
  const set=(selector,index)=>{
  const el=document.querySelector(selector)
  const node=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim())
@@ -43,3 +55,13 @@ function translate(){
  if(mode==='finished')renderResults()
 }
 
+const pageCopy={
+ru:['Тренажёр слепой печати онлайн','Тренируйте слепую печать бесплатно на восьми раскладках. Падающие буквы, подсказки для пальцев, адаптивная скорость и статистика точности.','Выберите раскладку и нажмите пробел. Успейте набрать символ до того, как он коснётся линии. Если символ повторяется, первым исчезнет нижний блок. Цвет подсказывает, каким пальцем нажать клавишу.','Начните с одних букв, затем добавьте цифры и знаки препинания. Чтобы сравнить точность, выберите одинаковую длительность для нескольких тренировок.'],
+en:['Online touch typing practice','Learn touch typing for free with falling letters, color-coded finger guides and eight keyboard layouts. Practice at your own pace or try a timed round.','Choose a layout and press Space. Type each character before it reaches the line. If two characters match, the lower one disappears first. Match each key’s color to the finger guide.','Start with letters, then add numbers and punctuation. Choose the same time limit for several rounds to compare your accuracy.'],
+es:['Practica mecanografía en línea','Practica gratis con letras que caen, velocidad adaptativa y una guía de dedos por colores. Elige entre el teclado español de España y el latinoamericano.','Elige la distribución y pulsa la barra espaciadora. Escribe cada carácter antes de que llegue a la línea. Si hay dos iguales, desaparece primero el de abajo. El color indica qué dedo usar.','Para escribir á, pulsa primero la tecla de acento y después la A. Añade números y signos de puntuación cuando domines las letras.'],
+de:['Zehnfingersystem online üben','Übe kostenlos mit deutscher QWERTZ-Tastatur, fallenden Buchstaben und farbigen Fingerhilfen. Das Tempo passt sich an deine Treffer an.','Wähle die Tastaturbelegung und drücke die Leertaste. Tippe jedes Zeichen, bevor es die Linie erreicht. Bei gleichen Zeichen verschwindet zuerst das untere. Die Farbe zeigt dir den passenden Finger.','Beginne mit Buchstaben und nimm später Ziffern und Satzzeichen dazu. Vergleiche deine Genauigkeit in mehreren gleich langen Runden.'],
+fr:['Entraînement à la frappe au clavier','Apprenez à taper sans regarder le clavier avec des lettres qui tombent, un guide des doigts en couleur et une vitesse adaptative. Clavier AZERTY français inclus.','Choisissez la disposition et appuyez sur Espace. Tapez chaque caractère avant qu’il atteigne la ligne. Si deux caractères sont identiques, celui du bas disparaît en premier. La couleur indique le doigt à utiliser.','Sur le clavier AZERTY français, maintenez Maj pour saisir les chiffres. Comparez votre précision sur plusieurs séances de même durée.'],
+pt:['Treino de digitação online','Pratique digitação grátis com o teclado brasileiro ABNT2, letras em queda e um guia de dedos por cores. A velocidade se adapta ao seu ritmo.','Escolha o layout e pressione a barra de espaço. Digite cada caractere antes que ele alcance a linha. Se houver dois iguais, o de baixo desaparece primeiro. A cor indica qual dedo usar.','Para digitar ã, pressione a tecla do til e depois A. Adicione números e pontuação quando estiver confortável com as letras.'],
+pl:['Nauka pisania bezwzrokowego online','Ćwicz za darmo na polskiej klawiaturze programisty. Spadające litery, kolorowe wskazówki dla palców i tempo dostosowane do Twoich wyników.','Wybierz układ i naciśnij spację. Wpisz znak, zanim dotrze do linii. Gdy widzisz dwa takie same znaki, najpierw znika dolny. Kolor podpowiada, którego palca użyć.','Przytrzymaj prawy Alt, aby powiększyć polskie znaki na klawiaturze. Użyj AltGr + X dla ź oraz AltGr + Z dla ż.']
+}
+if(typeof module!=="undefined")module.exports={phrases,pageCopy}

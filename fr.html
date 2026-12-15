@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entraînement à la frappe au clavier | KeyFall</title>
+    <meta name="description" content="Apprenez à taper sans regarder le clavier avec des lettres qui tombent, un guide des doigts en couleur et une vitesse adaptative. Clavier AZERTY français inclus.">
+    <link rel="canonical" href="https://tilox337.github.io/blind-tiping/fr.html">
+    <link rel="alternate" hreflang="ru" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="alternate" hreflang="en" href="https://tilox337.github.io/blind-tiping/en.html">
+    <link rel="alternate" hreflang="es" href="https://tilox337.github.io/blind-tiping/es.html">
+    <link rel="alternate" hreflang="de" href="https://tilox337.github.io/blind-tiping/de.html">
+    <link rel="alternate" hreflang="fr" href="https://tilox337.github.io/blind-tiping/fr.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://tilox337.github.io/blind-tiping/pt.html">
+    <link rel="alternate" hreflang="pl" href="https://tilox337.github.io/blind-tiping/pl.html">
+    <link rel="alternate" hreflang="x-default" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:title" content="Entraînement à la frappe au clavier | KeyFall">
+    <meta property="og:description" content="Apprenez à taper sans regarder le clavier avec des lettres qui tombent, un guide des doigts en couleur et une vitesse adaptative. Clavier AZERTY français inclus.">
+    <meta property="og:url" content="https://tilox337.github.io/blind-tiping/fr.html">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 13 11" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M2 0h2v2H2zm7 0h2v2H9zM4 2h5v1h2v2h2v4h-2V7h-1v2H3V7H2v2H0V5h2V3h2zm-1 3v1h2V5zm5 0v1h2V5zM2 9h2v2H2zm7 0h2v2H9z"
+            /></svg
+          >Key<span>Fall</span>
+        </div>
+        <div class="tag">Entraînement à la frappe</div>
+        <div class="tools"><select id="locale"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português (BR)</option><option value="pl">Polski</option></select>
+          <button id="finish" hidden title="Terminer">Terminer</button>
+          <button id="sound" title="Couper le son"></button
+          ><button id="reset" title="Recommencer" data-icon="reset"></button>
+        </div>
+      </header>
+      <div class="top">
+        <section class="game">
+          <div class="stats">
+            <div>
+              <i data-icon="star"></i>
+              <div>Score<b id="score">0</b></div>
+            </div>
+            <div>
+              <i data-icon="target"></i>
+              <div>Précision<b id="accuracy">100%</b></div>
+            </div>
+            <div>
+              <i data-icon="miss"></i>
+              <div>Manqués<b id="misses">0</b></div>
+            </div>
+            <div>
+              <i data-icon="speed"></i>
+              <div>Vitesse<b id="speed">1.00×</b></div>
+            </div>
+            <div id="clock" hidden><div>Temps restant<b id="remaining"></b></div></div>
+          </div>
+          <div id="sky">
+            <canvas></canvas>
+            <div id="field"></div>
+            <div id="line"></div>
+            <div id="pause" class="ready">Appuyez sur Espace pour commencer</div>
+            <div id="results" hidden>
+              <strong>Entraînement terminé</strong>
+              <div id="summary"></div>
+              <div id="totalTime"></div>
+              <div class="banner">Банер 2</div>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <h2><i data-icon="sliders"></i>Paramètres</h2>
+          <label class="row"
+            ><i data-icon="moon"></i>Mode sombre<input
+              id="dark"
+              type="checkbox"
+              checked
+          /></label>
+          <div class="layout">
+            <label for="lang">Disposition du clavier</label>
+            <div>
+              <i data-icon="keyboard"></i
+              ><select id="lang">
+                <option value="ru">Russe</option>
+                <option value="en">Anglais</option><option value="es">es</option><option value="lat">lat</option><option value="de">de</option><option value="fr">fr</option><option value="br">br</option><option value="pl">Polski</option></select
+              ><i data-icon="down"></i>
+            </div>
+          </div>
+          <label class="row"
+            ><em>?!</em>Ponctuation<input type="checkbox" id="punct"
+          /></label>
+          <label class="row"
+            ><em>123</em>Chiffres<input type="checkbox" id="digits"
+          /></label>
+          <label class="row"
+            ><em>Aa</em>Majuscules<input type="checkbox" id="caps"
+          /></label>
+          <label class="row duration">Durée
+            <select id="duration">
+              <option value="0">Sans limite</option>
+              <option value="30">30 s</option>
+              <option value="60">1 min</option>
+              <option value="120">2 min</option>
+              <option value="180">3 min</option>
+              <option value="300">5 min</option>
+              <option value="600">10 min</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button id="start"></button
+            ><small>ou appuyez sur <kbd>Espace</kbd></small>
+          </div>
+        </aside>
+      </div>
+      <section class="guide">
+        <div id="left"></div>
+        <div id="keyboard"></div>
+        <div id="right"></div>
+      </section>
+      <div class="banner">Банер 1</div>
+    </main>
+    <footer><details><summary><h1>Entraînement à la frappe au clavier</h1></summary><p>Choisissez la disposition et appuyez sur Espace. Tapez chaque caractère avant qu’il atteigne la ligne. Si deux caractères sont identiques, celui du bas disparaît en premier. La couleur indique le doigt à utiliser.</p><p>Sur le clavier AZERTY français, maintenez Maj pour saisir les chiffres. Comparez votre précision sur plusieurs séances de même durée.</p></details><nav><a href="index.html" lang="ru">Русский</a> <a href="en.html" lang="en">English</a> <a href="es.html" lang="es">Español</a> <a href="de.html" lang="de">Deutsch</a> <a href="fr.html" lang="fr">Français</a> <a href="pt.html" lang="pt-BR">Português (BR)</a> <a href="pl.html" lang="pl">Polski</a></nav></footer>
+    <script src="sky.js"></script>
+    <script src="languages.js"></script><script src="game.js"></script>
+  </body>
+</html>

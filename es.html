@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Practica mecanografía en línea | KeyFall</title>
+    <meta name="description" content="Practica gratis con letras que caen, velocidad adaptativa y una guía de dedos por colores. Elige entre el teclado español de España y el latinoamericano.">
+    <link rel="canonical" href="https://tilox337.github.io/blind-tiping/es.html">
+    <link rel="alternate" hreflang="ru" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="alternate" hreflang="en" href="https://tilox337.github.io/blind-tiping/en.html">
+    <link rel="alternate" hreflang="es" href="https://tilox337.github.io/blind-tiping/es.html">
+    <link rel="alternate" hreflang="de" href="https://tilox337.github.io/blind-tiping/de.html">
+    <link rel="alternate" hreflang="fr" href="https://tilox337.github.io/blind-tiping/fr.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://tilox337.github.io/blind-tiping/pt.html">
+    <link rel="alternate" hreflang="pl" href="https://tilox337.github.io/blind-tiping/pl.html">
+    <link rel="alternate" hreflang="x-default" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:title" content="Practica mecanografía en línea | KeyFall">
+    <meta property="og:description" content="Practica gratis con letras que caen, velocidad adaptativa y una guía de dedos por colores. Elige entre el teclado español de España y el latinoamericano.">
+    <meta property="og:url" content="https://tilox337.github.io/blind-tiping/es.html">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 13 11" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M2 0h2v2H2zm7 0h2v2H9zM4 2h5v1h2v2h2v4h-2V7h-1v2H3V7H2v2H0V5h2V3h2zm-1 3v1h2V5zm5 0v1h2V5zM2 9h2v2H2zm7 0h2v2H9z"
+            /></svg
+          >Key<span>Fall</span>
+        </div>
+        <div class="tag">Práctica de mecanografía</div>
+        <div class="tools"><select id="locale"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português (BR)</option><option value="pl">Polski</option></select>
+          <button id="finish" hidden title="Finalizar">Finalizar</button>
+          <button id="sound" title="Silenciar"></button
+          ><button id="reset" title="Reiniciar" data-icon="reset"></button>
+        </div>
+      </header>
+      <div class="top">
+        <section class="game">
+          <div class="stats">
+            <div>
+              <i data-icon="star"></i>
+              <div>Puntos<b id="score">0</b></div>
+            </div>
+            <div>
+              <i data-icon="target"></i>
+              <div>Precisión<b id="accuracy">100%</b></div>
+            </div>
+            <div>
+              <i data-icon="miss"></i>
+              <div>Omisiones<b id="misses">0</b></div>
+            </div>
+            <div>
+              <i data-icon="speed"></i>
+              <div>Velocidad<b id="speed">1.00×</b></div>
+            </div>
+            <div id="clock" hidden><div>Tiempo<b id="remaining"></b></div></div>
+          </div>
+          <div id="sky">
+            <canvas></canvas>
+            <div id="field"></div>
+            <div id="line"></div>
+            <div id="pause" class="ready">Pulsa la barra espaciadora para empezar</div>
+            <div id="results" hidden>
+              <strong>Práctica finalizada</strong>
+              <div id="summary"></div>
+              <div id="totalTime"></div>
+              <div class="banner">Банер 2</div>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <h2><i data-icon="sliders"></i>Ajustes</h2>
+          <label class="row"
+            ><i data-icon="moon"></i>Modo oscuro<input
+              id="dark"
+              type="checkbox"
+              checked
+          /></label>
+          <div class="layout">
+            <label for="lang">Distribución del teclado</label>
+            <div>
+              <i data-icon="keyboard"></i
+              ><select id="lang">
+                <option value="ru">Ruso</option>
+                <option value="en">Inglés</option><option value="es">es</option><option value="lat">lat</option><option value="de">de</option><option value="fr">fr</option><option value="br">br</option><option value="pl">Polski</option></select
+              ><i data-icon="down"></i>
+            </div>
+          </div>
+          <label class="row"
+            ><em>?!</em>Puntuación<input type="checkbox" id="punct"
+          /></label>
+          <label class="row"
+            ><em>123</em>Números<input type="checkbox" id="digits"
+          /></label>
+          <label class="row"
+            ><em>Aa</em>Mayúsculas<input type="checkbox" id="caps"
+          /></label>
+          <label class="row duration">Duración
+            <select id="duration">
+              <option value="0">Sin límite</option>
+              <option value="30">30 s</option>
+              <option value="60">1 min</option>
+              <option value="120">2 min</option>
+              <option value="180">3 min</option>
+              <option value="300">5 min</option>
+              <option value="600">10 min</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button id="start"></button
+            ><small>o pulsa <kbd>Espacio</kbd></small>
+          </div>
+        </aside>
+      </div>
+      <section class="guide">
+        <div id="left"></div>
+        <div id="keyboard"></div>
+        <div id="right"></div>
+      </section>
+      <div class="banner">Банер 1</div>
+    </main>
+    <footer><details><summary><h1>Practica mecanografía en línea</h1></summary><p>Elige la distribución y pulsa la barra espaciadora. Escribe cada carácter antes de que llegue a la línea. Si hay dos iguales, desaparece primero el de abajo. El color indica qué dedo usar.</p><p>Para escribir á, pulsa primero la tecla de acento y después la A. Añade números y signos de puntuación cuando domines las letras.</p></details><nav><a href="index.html" lang="ru">Русский</a> <a href="en.html" lang="en">English</a> <a href="es.html" lang="es">Español</a> <a href="de.html" lang="de">Deutsch</a> <a href="fr.html" lang="fr">Français</a> <a href="pt.html" lang="pt-BR">Português (BR)</a> <a href="pl.html" lang="pl">Polski</a></nav></footer>
+    <script src="sky.js"></script>
+    <script src="languages.js"></script><script src="game.js"></script>
+  </body>
+</html>

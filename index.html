@@ -3,7 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>KeyFall — тренажёр слепой печати</title>
+    <title>Тренажёр слепой печати онлайн | KeyFall</title>
+    <meta name="description" content="Тренируйте слепую печать бесплатно на восьми раскладках. Падающие буквы, подсказки для пальцев, адаптивная скорость и статистика точности.">
+    <link rel="canonical" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="alternate" hreflang="ru" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="alternate" hreflang="en" href="https://tilox337.github.io/blind-tiping/en.html">
+    <link rel="alternate" hreflang="es" href="https://tilox337.github.io/blind-tiping/es.html">
+    <link rel="alternate" hreflang="de" href="https://tilox337.github.io/blind-tiping/de.html">
+    <link rel="alternate" hreflang="fr" href="https://tilox337.github.io/blind-tiping/fr.html">
+    <link rel="alternate" hreflang="pt-BR" href="https://tilox337.github.io/blind-tiping/pt.html">
+    <link rel="alternate" hreflang="pl" href="https://tilox337.github.io/blind-tiping/pl.html">
+    <link rel="alternate" hreflang="x-default" href="https://tilox337.github.io/blind-tiping/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:title" content="Тренажёр слепой печати онлайн | KeyFall">
+    <meta property="og:description" content="Тренируйте слепую печать бесплатно на восьми раскладках. Падающие буквы, подсказки для пальцев, адаптивная скорость и статистика точности.">
+    <meta property="og:url" content="https://tilox337.github.io/blind-tiping/">
+    <meta property="og:type" content="website">
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -19,7 +34,7 @@
         </div>
         <div class="tag">Тренажёр слепой печати</div>
         <div class="tools"><select id="locale"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português (BR)</option><option value="pl">Polski</option></select>
-          <button id="finish" hidden title="Завершить тренировку">Завершить</button>
+          <button id="finish" hidden title="Завершить">Завершить</button>
           <button id="sound" title="Выключить звук"></button
           ><button id="reset" title="Начать заново" data-icon="reset"></button>
         </div>
@@ -49,7 +64,7 @@
             <canvas></canvas>
             <div id="field"></div>
             <div id="line"></div>
-            <div id="pause" hidden>Пауза</div>
+            <div id="pause" class="ready">Нажмите пробел, чтобы начать</div>
             <div id="results" hidden>
               <strong>Тренировка завершена</strong>
               <div id="summary"></div>
@@ -109,6 +124,7 @@
       </section>
       <div class="banner">Банер 1</div>
     </main>
+    <footer><details><summary><h1>Тренажёр слепой печати онлайн</h1></summary><p>Выберите раскладку и нажмите пробел. Успейте набрать символ до того, как он коснётся линии. Если символ повторяется, первым исчезнет нижний блок. Цвет подсказывает, каким пальцем нажать клавишу.</p><p>Начните с одних букв, затем добавьте цифры и знаки препинания. Чтобы сравнить точность, выберите одинаковую длительность для нескольких тренировок.</p></details><nav><a href="index.html" lang="ru">Русский</a> <a href="en.html" lang="en">English</a> <a href="es.html" lang="es">Español</a> <a href="de.html" lang="de">Deutsch</a> <a href="fr.html" lang="fr">Français</a> <a href="pt.html" lang="pt-BR">Português (BR)</a> <a href="pl.html" lang="pl">Polski</a></nav></footer>
     <script src="sky.js"></script>
     <script src="languages.js"></script><script src="game.js"></script>
   </body>
