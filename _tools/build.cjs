@@ -1,17 +1,17 @@
-﻿const fs=require('node:fs')
+const fs=require('node:fs')
 const path=require('node:path')
 process.chdir(path.join(__dirname,'..'))
-const base=new URL(process.argv[2]||'https://tilox337.github.io/blind-tiping/')
+const base=new URL(process.argv[2]||'https://keyfall-game.pages.dev/')
 if(base.protocol!=='https:'||!base.href.endsWith('/')||base.search||base.hash)throw Error('Use https://host/path/')
 const {phrases,pageCopy}=require('../languages.js')
 const template=fs.readFileSync('_tools/page.template','utf8').replace(/^\uFEFF/,'')
 const locales=Object.keys(pageCopy)
 const tag=l=>l==='pt'?'pt-BR':l
 const file=l=>l==='ru'?'':l+'.html'
-const url=l=>new URL(file(l),base).href
+const url=l=>new URL(l==="ru"?"":l,base).href
 const alternates=locales.map(l=>'<link rel="alternate" hreflang="'+tag(l)+'" href="'+url(l)+'">').join('\n    ')
 const names=['Русский','English','Español','Deutsch','Français','Português (BR)','Polski']
-const links=locales.map((l,i)=>'<a href="'+(file(l)||'index.html')+'" lang="'+tag(l)+'">'+names[i]+'</a>').join(' ')
+const links=locales.map((l,i)=>'<a href="'+(l==='ru'?'./':l)+'" lang="'+tag(l)+'">'+names[i]+'</a>').join(' ')
 for(const l of locales){
  const [title,desc,first,second]=pageCopy[l]
  const w=phrases[l].split('|'),ru=phrases.ru.split('|')

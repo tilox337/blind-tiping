@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tilox337.github.io/blind-tiping/sitemap.xml
+Sitemap: https://keyfall-game.pages.dev/sitemap.xml

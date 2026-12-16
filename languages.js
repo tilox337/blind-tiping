@@ -30,8 +30,10 @@ function translate(){
  document.querySelector('link[rel=canonical]').href=canonical
  document.querySelector('meta[name=description]').content=description
  for(const [key,value] of Object.entries({title:document.title,description,url:canonical}))document.querySelector('meta[property="og:'+key+'"]').content=value
- if(location.protocol!=='file:'){
- const next=new URL(locale==='ru'?'./':locale+'.html',location.href)
+ if(location.protocol==='file:'){
+  for(const a of document.querySelectorAll('footer a'))a.href=a.lang==='ru'?'index.html':a.lang.split('-')[0]+'.html'
+ }else{
+ const next=new URL(locale==='ru'?'./':locale,location.href)
  if(next.pathname!==location.pathname)history.replaceState(null,'',next.pathname+location.search+location.hash)
  }
  const set=(selector,index)=>{

@@ -54,7 +54,7 @@
               <strong>Тренировка завершена</strong>
               <div id="summary"></div>
               <div id="totalTime"></div>
-              <div class="banner">Банер 2</div>
+              <div id="ad-results" class="ad-place"></div>
             </div>
           </div>
         </section>
@@ -107,9 +107,10 @@
         <div id="keyboard"></div>
         <div id="right"></div>
       </section>
-      <div class="banner">Банер 1</div>
     </main>
+    <div id="ad-guide" class="ad-place"></div>
     <script src="sky.js"></script>
     <script src="languages.js"></script><script src="game.js"></script>
+    <script src="ads.js"></script>
   </body>
 </html>
