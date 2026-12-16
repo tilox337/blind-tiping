@@ -148,6 +148,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
 footer a{color:inherit;font-size:14px}
 footer a:hover,footer a[aria-current]{color:var(--mint)}
 .ad-place{width:min(100%,728px);margin-inline:auto}
-.ad-place:empty,.ad-place:has(ins[data-ad-status="unfilled"]){display:none}
-.ad-place ins{margin:auto}
-.ad-place:has(ins[data-ad-status="filled"]){margin-block:20px}
+.ad-place:empty{display:none}
+.ad-place.ad-ready{margin-block:16px}
+#ad-results{max-height:90px}
